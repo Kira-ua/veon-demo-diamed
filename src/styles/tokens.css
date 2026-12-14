@@ -1,0 +1,59 @@
+/* Hallmark · shape: custom (wayfinding sign) · genre: modern-minimal · theme: custom · job: book · idea: "Покажчик у холі: головна як вказівник біля входу на Швабській, 43 — куди вам і за кожним напрямом потрібний телефон" · vibe: "строгий, вивісковий, спокійний, точний, медичний"
+ * paper: #F4F6F3 · accent: #076A52 · display: Geologica · body: IBM Plex Sans · hero: H1 with call button, booking and address on the left; dark-green wayfinding sign of four routes on the right (below the buttons on mobile) · nav: white sticky bar, five anchors, reception phone, booking · footer: dark ink, logo on light plate, lines with roles, hours, sections · imagery: client photos (doctor portraits only) · signature: wayfinding sign plus door plates on each section that lead back to it
+ * axes: cool-light/wide-grotesk/brand-green · posture: committed · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: E (imagery), no photos of the MRI or building exist, so the hero carries type and facts instead of a weak photo */
+/* Hallmark · waive 7b · --color-surface / --color-on-accent #FFFFFF · design/concept.md §8.5 fixes white for the header, the diagnostics field and button text (6.6:1 on #076A52); the page paper is the tinted #F4F6F3 */
+/* Hallmark · waive 78 · plate__sign h2 34px · design/concept.md §8.6 scale 14/17/22/34/64–76: section heads are door plates (filled signs), their weight comes from the field, not size */
+/* Hallmark · answered 49 · BookingLink, «Прокласти маршрут» · the long part is a visually-hidden note for screen readers (where the link leads, new tab); the visible label is two words */
+/* Hallmark · answered F4 · cream fill is the same primary action on dark-green fields (concept §8.12 «на тёмном — заливка крем»); outline is secondary */
+/* Client design tokens: from design/concept.md (veon-concept colors/fonts, §8.5–8.7). One system, no second token file. */
+:root {
+  /* palette §8.5 */
+  --color-bg: #F4F6F3;
+  --color-surface: #FFFFFF;
+  --color-tint: #DCEBE3;
+  --color-text: #14211C;
+  --color-muted: #4F5D57;
+  --color-accent: #076A52;
+  --color-on-accent: #FFFFFF;
+  --color-accent-ink: var(--color-on-accent);
+  --color-panel: #0B3D31;
+  --color-on-panel: #F6EFD6;
+  --color-border: #C9D3CD;
+  --color-input-border: #7C8A83;
+  --color-danger: #B3261E;
+  --color-logo-red: #E30613; /* logo file only, never in the interface */
+  --color-panel-hover: color-mix(in srgb, var(--color-on-panel) 9%, var(--color-panel));
+  --color-accent-hover: color-mix(in srgb, var(--color-text) 22%, var(--color-accent));
+
+  /* type §8.6 */
+  --font-display: "Geologica", "Geologica Fallback", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", "IBM Plex Sans Fallback", system-ui, sans-serif;
+  --fs-small: 0.875rem;   /* 14 */
+  --fs-body: 1.0625rem;   /* 17 */
+  --fs-lead: clamp(1.25rem, 1.15rem + 0.35vw, 1.375rem); /* 20 → 22 */
+  --fs-h2: clamp(1.75rem, 1.45rem + 1.1vw, 2.125rem);    /* 28 → 34 */
+  --fs-h1: clamp(1.75rem, 0.1rem + 8.5vw, 2.25rem);      /* 29 → 35 mobile; larger from 640 / 1024 in page CSS */
+  --fs-figure: clamp(3.5rem, 2rem + 6vw, 7.5rem);        /* big facts: 70 см, cito!, 30% */
+  --lh-text: 1.55;
+  --lh-h2: 1.15;
+  --lh-h1: 1.05;
+  --measure: 68ch;
+
+  /* space §8.7, step 8 */
+  --s-1: 0.5rem; --s-2: 1rem; --s-3: 1.5rem; --s-4: 2rem; --s-6: 3rem; --s-8: 4rem; --s-12: 6rem; --s-16: 8rem;
+  --section-gap: clamp(4.5rem, 2.6rem + 4.6vw, 8rem); /* 72 → 128 */
+  --gutter: clamp(1rem, 0.7rem + 0.8vw, 1.5rem);      /* 16 → 24 */
+  --space: clamp(1.25rem, 0.2rem + 4.4vw, 4rem);      /* page margins 20 → 64 */
+  --container: 1312px;
+  --radius: 4px;
+  --tap: 3.5rem; /* 56 */
+  --header-h: 60px;
+  /* breakpoints (media queries cannot read vars): 640 tablet · 1024 desktop grid · 1200 full header */
+
+  /* motion §8.8 */
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --dur: 450ms;
+  --dur-fast: 200ms;
+}
+@media (min-width: 1200px) { :root { --header-h: 72px; } }

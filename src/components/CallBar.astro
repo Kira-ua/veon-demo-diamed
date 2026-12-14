@@ -1,0 +1,9 @@
+---
+// Mobile call bar (concept §8.2, effect 5): appears after the hero leaves the screen; both buttons are real tel: lines.
+import Icon from "./Icon.astro";
+import { phones } from "../data/clinic";
+---
+<div class="callbar" data-callbar data-rec="UX-R1">
+  <a href={phones.reception.href}><Icon name="phone" size={18} /><span>Рецепція</span><span class="visually-hidden"> {phones.reception.display}</span></a>
+  <a href={phones.mri.href}><Icon name="phone" size={18} /><span>МРТ/КТ</span><span class="visually-hidden"> {phones.mri.display}</span></a>
+</div>

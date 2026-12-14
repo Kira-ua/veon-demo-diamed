@@ -1,0 +1,42 @@
+---
+// Footer (concept §8.1): logo → #top on a light plate, lines with roles, address, hours, Facebook, future sections, legal data.
+import logo from "../assets/diamed-logo.svg";
+import FutureLink from "./FutureLink.astro";
+import { phones, address, hoursGrouped, FACEBOOK_URL, INSTAGRAM_URL, NAME, SOON } from "../data/clinic";
+const sections = ["Діагностика", "Аналізи", "Поліклініка", "Лікарі", "Стаціонар", "Про центр", "Статті", "Політика конфіденційності"];
+---
+<footer class="site-footer">
+  <div class="container site-footer__grid">
+    <div class="site-footer__brand">
+      <a class="site-footer__logo" href="#top">
+        <img src={logo.src} width="168" height="29" alt={`${NAME}, на початок сторінки`} />
+      </a>
+      <p>{address.street}, {address.city}</p>
+      <ul class="site-footer__hours">
+        {hoursGrouped.map((h) => <li><span>{h.days}</span> <span>{h.hours}</span></li>)}
+      </ul>
+    </div>
+    <div>
+      <p class="site-footer__title">Телефони</p>
+      <ul class="site-footer__list">
+        <li><a href={phones.reception.href}>{phones.reception.display}</a> <span>рецепція</span></li>
+        <li><a href={phones.reception2.href}>{phones.reception2.display}</a> <span>рецепція</span></li>
+        <li><a href={phones.mri.href}>{phones.mri.display}</a> <span>лінія МРТ/КТ</span></li>
+      </ul>
+      <ul class="site-footer__social social-row">
+        <li><a href={FACEBOOK_URL} target="_blank" rel="noopener">Facebook<span class="visually-hidden"> (сторінка центру, нова вкладка)</span></a></li>
+        <li><a href={INSTAGRAM_URL} target="_blank" rel="noopener">Instagram<span class="visually-hidden"> (нова вкладка)</span></a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="site-footer__title">Розділи</p>
+      <ul class="site-footer__list site-footer__list--future">
+        {sections.map((s) => <li><FutureLink note={SOON}>{s}</FutureLink></li>)}
+      </ul>
+    </div>
+  </div>
+  <div class="container site-footer__legal">
+    <p>© {new Date().getFullYear()} {NAME}, {address.city}</p>
+    <p>ЄДРПОУ 39774774</p>
+  </div>
+</footer>

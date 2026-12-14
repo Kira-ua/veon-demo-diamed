@@ -1,0 +1,277 @@
+---
+// Homepage of Медичний центр «Діамед» — design/concept.md §8 («Покажчик у холі»), ux/demo-home.md.
+import { Picture } from "astro:assets";
+import Base from "../layouts/Base.astro";
+import Section from "../components/Section.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import CallBar from "../components/CallBar.astro";
+import Plate from "../components/Plate.astro";
+import Icon from "../components/Icon.astro";
+import CallButton from "../components/CallButton.astro";
+import BookingLink from "../components/BookingLink.astro";
+import FutureLink from "../components/FutureLink.astro";
+import HoursTable from "../components/HoursTable.astro";
+import {
+  NAME, SOON, phones, emails, address, MAP_URL, FACEBOOK_URL, INSTAGRAM_URL, hoursGrouped,
+  diagnosticMethods, labGroups, specialties, wards, doctors,
+} from "../data/clinic";
+
+const title = "Медичний центр «Діамед» в Ужгороді — МРТ, аналізи, лікарі";
+const description =
+  "МРТ Siemens 1,5 Тл з тунелем 70 см, КТ, власна лабораторія, 16 спеціальностей і стаціонар з хірургією. Ужгород, Швабська, 43. Запис: 095 100 00 43.";
+
+// SEO-R2: MedicalClinic (no ratings, no reviews)
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "MedicalClinic",
+  name: NAME,
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "вул. Швабська, 43",
+    addressLocality: "Ужгород",
+    addressRegion: "Закарпатська область",
+    postalCode: "88000",
+    addressCountry: "UA",
+  },
+  telephone: "+380951000043",
+  email: emails.info,
+  contactPoint: [
+    { "@type": "ContactPoint", telephone: "+380951000043", contactType: "рецепція", availableLanguage: "uk" },
+    { "@type": "ContactPoint", telephone: "+380501005900", contactType: "рецепція", availableLanguage: "uk" },
+    { "@type": "ContactPoint", telephone: "+380507070701", contactType: "запис на МРТ та КТ", availableLanguage: "uk" },
+  ],
+  openingHoursSpecification: [
+    { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "08:30", closes: "18:00" },
+    { "@type": "OpeningHoursSpecification", dayOfWeek: "Saturday", opens: "09:00", closes: "14:00" },
+  ],
+  medicalSpecialty: [
+    "Radiography", "LaboratoryScience", "Surgical", "Neurologic", "Oncologic", "Gynecologic", "Cardiovascular",
+    "Dermatology", "Otolaryngologic", "Urologic", "Rheumatologic", "Endocrine", "Gastroenterologic", "Pediatric",
+    "PlasticSurgery", "Musculoskeletal",
+  ],
+  sameAs: [FACEBOOK_URL, INSTAGRAM_URL],
+};
+
+const routes = [
+  { href: "#diagnostics", title: "МРТ, КТ, УЗД, рентген", sub: "МРТ 1,5 Тл з тунелем 70 см", tel: true },
+  { href: "#lab", title: "Аналізи", sub: "власна лабораторія, cito! за кілька годин" },
+  { href: "#doctors", title: "Консультація лікаря", sub: "16 спеціальностей поліклініки" },
+  { href: "#surgery", title: "Операції й стаціонар", sub: "8 відділень стаціонару" },
+];
+const path = ["обстеження", "консультація", "операція", "стаціонар"];
+---
+<Base lang="uk" title={title} description={description}>
+  <script slot="head" type="application/ld+json" data-rec="SEO-R2" set:html={JSON.stringify(jsonLd)} />
+  <Header slot="header" />
+
+  <div class="fold">
+    <div class="container fold__grid">
+      <Section id="hero" rec="UX-R1,SEO-R1,SEO-R4" class="hero">
+        <h1 class="hero__title">Багатопрофільний медичний центр в&nbsp;Ужгороді: від&nbsp;МРТ до операції</h1>
+        <p class="hero__lead">МРТ 1,5 Тл, КТ, власна лабораторія, 16 спеціальностей поліклініки і стаціонар з хірургією — на Швабській, 43.</p>
+        <div class="hero__actions">
+          <CallButton phone={phones.reception} label="Подзвонити в рецепцію" class="btn--wide" />
+          <BookingLink tone="outline" note class="hero__booking" />
+        </div>
+        <ul class="hero__meta">
+          <li>{address.street}, {address.city}</li>
+          <li>Пн–Пт 8:30–18:00</li>
+          <li>Сб 9:00–14:00, Нд — вихідний</li>
+        </ul>
+      </Section>
+
+      <Section id="routes" rec="UX-R2" class="routes" label="Покажчик: куди вам">
+        <h2 class="routes__title">Куди вам?</h2>
+        <ol class="routes__list">
+          {routes.map((r) => (
+            <li class="route">
+              <a class="route__link" href={r.href}>
+                <span class="route__text">
+                  <span class="route__name">{r.title}</span>
+                  <span class="route__sub">{r.sub}</span>
+                </span>
+                <Icon name="right" size={24} class="route__arrow" />
+              </a>
+              {r.tel && (
+                <a class="route__tel" href={phones.mri.href}>
+                  <Icon name="phone" size={16} />
+                  <span>лінія МРТ/КТ <span class="route__num">{phones.mri.display}</span></span>
+                </a>
+              )}
+            </li>
+          ))}
+        </ol>
+      </Section>
+    </div>
+  </div>
+
+  <Section id="diagnostics" rec="UX-R3" class="block block--surface">
+    <div class="container">
+      <Plate title="Діагностика" />
+      <div class="diag">
+        <div class="diag__figure">
+          <p class="figure"><span class="figure__num">70&nbsp;см</span></p>
+          <p class="figure__caption">ширина відкритого тунелю МРТ Siemens MAGNETOM Aera 1,5&nbsp;Тл</p>
+        </div>
+        <div class="diag__body">
+          <h3 class="h3">Відкритий тунель</h3>
+          <ul class="facts">
+            <li><span class="facts__num">145&nbsp;см</span> довжина тунелю</li>
+            <li><span class="facts__num">до 250&nbsp;кг</span> навантаження на стіл</li>
+            <li><span class="facts__num">у тунелі</span> вентиляція, підсвічування, переговорний пристрій і навушники</li>
+          </ul>
+          <p class="diag__fit">Підходить дітям, людям з клаустрофобією та обмеженою рухливістю.</p>
+          <p class="stat"><span class="stat__num">50&nbsp;500</span> МРТ/КТ досліджень і <span class="stat__num">23&nbsp;000</span> УЗД обстежень <span class="stat__src">за даними центру</span></p>
+          <div class="block__action">
+            <CallButton phone={phones.mri} label="Лінія МРТ/КТ" />
+            <p class="block__hint">Вартість і підготовку підкаже адміністратор лінії.</p>
+          </div>
+        </div>
+      </div>
+      <div class="methods">
+        <h3 class="methods__title">Усі методи</h3>
+        <p class="methods__list">{diagnosticMethods.join(", ")}.</p>
+        <p class="future-row"><FutureLink note={SOON}>Про МРТ</FutureLink><FutureLink note={SOON}>Уся діагностика</FutureLink></p>
+      </div>
+    </div>
+  </Section>
+
+  <Section id="lab" class="block block--tint">
+    <div class="container">
+      <Plate title="Аналізи" />
+      <div class="lab">
+        <div class="lab__main">
+          <p class="figure"><span class="figure__num">cito!</span></p>
+          <p class="figure__caption">термінові аналізи: результат через кілька годин</p>
+          <h3 class="h3">Власна автоматизована лабораторія</h3>
+          <p class="lab__groups">Дослідження: {labGroups.join(", ")}.</p>
+          <p class="lab__nszu">Є аналізи за програмою НСЗУ, умови уточнюйте в рецепції.</p>
+          <p class="future-row"><FutureLink note={SOON}>Перелік аналізів і терміни</FutureLink></p>
+        </div>
+        <div class="lab__hours">
+          <HoursTable caption="Коли можна прийти" />
+          <div class="block__action">
+            <CallButton phone={phones.reception} label="Рецепція" />
+            <a class="text-link" href={`mailto:${emails.lab}`}>{emails.lab}</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </Section>
+
+  <Section id="doctors" rec="UX-R3" class="block block--panel">
+    <div class="container">
+      <Plate title="Лікарі" tone="light" />
+      <div class="docs__intro">
+        <p class="docs__stat"><span class="figure__num figure__num--mid">30%</span> лікарів мають науковий ступінь та вчене звання</p>
+        <p class="docs__stat"><span class="figure__num figure__num--mid">90%</span> лікарі вищої категорії</p>
+        <p class="stat__src">за даними сайту центру</p>
+      </div>
+      <ul class="rail" aria-label="Лікарі центру" tabindex="0">
+        {doctors.map((d, i) => (
+          <li class="doc">
+            <Picture
+              src={d.photo}
+              formats={["avif", "webp"]}
+              fallbackFormat="webp"
+              widths={[240, 400, 500]}
+              sizes="(min-width: 1024px) 200px, (min-width: 640px) 30vw, 62vw"
+              alt={`Фото: ${d.name}`}
+              loading="lazy"
+              decoding="async"
+              class="doc__photo"
+            />
+            <h3 class="doc__name">{d.name}</h3>
+            <p class="doc__role">{d.role}</p>
+            {d.note && <p class="doc__note">{d.note}</p>}
+          </li>
+        ))}
+      </ul>
+      <div class="docs__bottom">
+        <div class="specs">
+          <h3 class="specs__title">Спеціальності поліклініки</h3>
+          <ul class="specs__list">
+            {specialties.map((s) => <li><FutureLink note={SOON}>{s}</FutureLink></li>)}
+          </ul>
+        </div>
+        <div class="block__action block__action--stack">
+          <CallButton phone={phones.reception} label="Записатися" tone="cream" />
+          <p class="future-row"><FutureLink note={SOON}>Усі лікарі</FutureLink></p>
+        </div>
+      </div>
+    </div>
+  </Section>
+
+  <Section id="surgery" class="block">
+    <div class="container">
+      <Plate title="Операції й стаціонар" />
+      <div class="journey">
+        <ol class="journey__path">
+          {path.map((p) => <li><span>{p}</span></li>)}
+        </ol>
+        <p class="journey__caption">в одному центрі, на Швабській, 43</p>
+      </div>
+      <div class="surg">
+        <div class="surg__wards">
+          <h3 class="h3">Відділення стаціонару</h3>
+          <ul class="wards">
+            {wards.map((w) => <li><FutureLink note={SOON}>{w}</FutureLink></li>)}
+          </ul>
+        </div>
+        <div class="surg__side">
+          <p class="docs__stat docs__stat--light"><span class="figure__num figure__num--mid">6&nbsp;700</span> оперативних втручань</p>
+          <p class="docs__stat docs__stat--light"><span class="figure__num figure__num--mid">815&nbsp;000</span> наданих послуг</p>
+          <p class="stat__src">за даними центру</p>
+          <div class="block__action block__action--stack">
+            <CallButton phone={phones.reception} label="Рецепція" />
+            <p class="future-row"><FutureLink note={SOON}>Стаціонар</FutureLink><FutureLink note={SOON}>Про центр</FutureLink><FutureLink note={SOON}>Наше обладнання</FutureLink></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </Section>
+
+  <Section id="contacts" rec="UX-R4" class="block block--panel block--last">
+    <div class="container">
+      <Plate title="Контакти" tone="light" />
+      <div class="contacts">
+        <div class="contacts__place">
+          <p class="contacts__street">Швабська,&nbsp;43</p>
+          <p class="contacts__city">88000, Ужгород, Закарпатська область</p>
+          <a class="btn btn--outline-cream" href={MAP_URL} target="_blank" rel="noopener">
+            <span class="btn__text"><span class="btn__label">Прокласти маршрут</span><span class="visually-hidden"> (Google Карти, нова вкладка)</span></span>
+            <Icon name="external" size={20} />
+          </a>
+          <ul class="contacts__hours">
+            {hoursGrouped.map((h) => <li data-from={h.from} data-to={h.to}><span class="contacts__days">{h.days}</span> <span>{h.hours}</span><span class="contacts__today" hidden>сьогодні</span></li>)}
+          </ul>
+        </div>
+        <div class="contacts__lines">
+          <h3 class="contacts__head">Телефони</h3>
+          <ul class="lines">
+            <li><a class="lines__num" href={phones.reception.href}>{phones.reception.display}</a><span class="lines__role">рецепція</span></li>
+            <li><a class="lines__num" href={phones.reception2.href}>{phones.reception2.display}</a><span class="lines__role">рецепція</span></li>
+            <li><a class="lines__num" href={phones.mri.href}>{phones.mri.display}</a><span class="lines__role">лінія МРТ/КТ</span></li>
+          </ul>
+        </div>
+        <div class="contacts__more">
+          <h3 class="contacts__head">Пошта</h3>
+          <ul class="lines lines--small">
+            <li><a href={`mailto:${emails.info}`}>{emails.info}</a><span class="lines__role">загальні питання</span></li>
+            <li><a href={`mailto:${emails.lab}`}>{emails.lab}</a><span class="lines__role">лабораторія</span></li>
+            <li><a href={`mailto:${emails.press}`}>{emails.press}</a><span class="lines__role">для преси</span></li>
+          </ul>
+          <ul class="social-row">
+            <li><a class="text-link text-link--cream" href={FACEBOOK_URL} target="_blank" rel="noopener">Facebook центру<span class="visually-hidden"> (нова вкладка)</span></a></li>
+            <li><a class="text-link text-link--cream" href={INSTAGRAM_URL} target="_blank" rel="noopener">Instagram<span class="visually-hidden"> (нова вкладка)</span></a></li>
+          </ul>
+          <BookingLink tone="cream" note class="contacts__booking" />
+        </div>
+      </div>
+    </div>
+  </Section>
+
+  <Footer slot="footer" />
+  <CallBar slot="footer" />
+</Base>

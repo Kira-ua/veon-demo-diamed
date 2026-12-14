@@ -1,0 +1,52 @@
+---
+// Sticky header (concept §8.2): logo → #top, five anchors by patient task, reception phone, online booking.
+// Below 1200 px: logo, «Дзвінок» and «Меню» (<details>, works without JS).
+import logo from "../assets/diamed-logo.svg";
+import Icon from "./Icon.astro";
+import BookingLink from "./BookingLink.astro";
+import { phones, NAME } from "../data/clinic";
+const links = [
+  { href: "#diagnostics", text: "Діагностика" },
+  { href: "#lab", text: "Аналізи" },
+  { href: "#doctors", text: "Лікарі" },
+  { href: "#surgery", text: "Стаціонар" },
+  { href: "#contacts", text: "Контакти" },
+];
+---
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="site-header__logo" href="#top">
+      <img src={logo.src} width="168" height="30" alt={`${NAME}, на початок сторінки`} />
+    </a>
+    <nav class="site-nav" aria-label="Розділи головної">
+      <ul>
+        {links.map((l) => <li><a href={l.href}>{l.text}</a></li>)}
+      </ul>
+    </nav>
+    <div class="site-header__actions">
+      <a class="header-phone" href={phones.reception.href}>
+        <span class="header-phone__num">{phones.reception.display}</span>
+        <span class="header-phone__role">{phones.reception.label}</span>
+      </a>
+      <BookingLink tone="outline" class="site-header__booking" />
+      <a class="header-call" href={phones.reception.href} aria-label={`Дзвінок у рецепцію ${phones.reception.display}`}>
+        <Icon name="phone" size={20} /><span>Дзвінок</span>
+      </a>
+      <details class="menu" data-menu>
+        <summary class="menu__toggle"><Icon name="menu" class="menu__open" /><Icon name="close" class="menu__close" /><span>Меню</span></summary>
+        <div class="menu__panel">
+          <nav aria-label="Меню">
+            <ul class="menu__links">
+              {links.map((l) => <li><a href={l.href}>{l.text}</a></li>)}
+            </ul>
+          </nav>
+          <ul class="menu__phones">
+            <li><a href={phones.reception.href}><span class="menu__num">{phones.reception.display}</span><span class="menu__role">рецепція</span></a></li>
+            <li><a href={phones.mri.href}><span class="menu__num">{phones.mri.display}</span><span class="menu__role">лінія МРТ/КТ</span></a></li>
+          </ul>
+          <BookingLink tone="cream" />
+        </div>
+      </details>
+    </div>
+  </div>
+</header>

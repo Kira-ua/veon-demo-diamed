@@ -1,0 +1,11 @@
+---
+// One call-to-action per block: a real tel: line of the clinic.
+import Icon from "./Icon.astro";
+import type { Phone } from "../data/clinic";
+interface Props { phone: Phone; label: string; tone?: "accent" | "cream"; class?: string; rec?: string; }
+const { phone, label, tone = "accent", class: cls, rec } = Astro.props;
+---
+<a class:list={["btn", `btn--${tone}`, cls]} href={phone.href} data-rec={rec}>
+  <Icon name="phone" size={20} />
+  <span class="btn__text"><span class="btn__label">{label}</span> <span class="btn__num">{phone.display}</span></span>
+</a>

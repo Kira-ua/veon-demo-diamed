@@ -1,0 +1,17 @@
+---
+// Opening hours by day (company.hours). «сьогодні» is marked by site.ts in the clinic's time zone; without JS the table is complete.
+import { week } from "../data/clinic";
+interface Props { caption: string; }
+const { caption } = Astro.props;
+---
+<table class="hours" data-today-table>
+  <caption>{caption}</caption>
+  <tbody>
+    {week.map((d) => (
+      <tr data-day={d.day}>
+        <th scope="row">{d.name}<span class="hours__today" hidden> сьогодні</span></th>
+        <td>{d.hours}</td>
+      </tr>
+    ))}
+  </tbody>
+</table>

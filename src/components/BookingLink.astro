@@ -1,0 +1,14 @@
+---
+// The clinic's own online booking service (C-010): external, opens in a new tab, says where it leads.
+import Icon from "./Icon.astro";
+import { BOOKING_URL } from "../data/clinic";
+interface Props { tone?: "outline" | "cream" | "outline-cream"; class?: string; note?: boolean; }
+const { tone = "outline", class: cls, note = false } = Astro.props;
+---
+<span class:list={["booking", cls]}>
+  <a class:list={["btn", `btn--${tone}`]} href={BOOKING_URL} target="_blank" rel="noopener">
+    <span class="btn__text"><span class="btn__label">Запис онлайн</span><span class="visually-hidden"> (відкриється сервіс запису в новій вкладці)</span></span>
+    <Icon name="external" size={20} />
+  </a>
+  {note && <span class="booking__note">відкриється сервіс запису</span>}
+</span>

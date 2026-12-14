@@ -1,0 +1,12 @@
+---
+// Signature «door plate»: the section title as a sign, with a link back to the wayfinding sign (#routes).
+// tone="dark" — dark plate on a light section; tone="light" — cream plate on a dark section.
+import Icon from "./Icon.astro";
+interface Props { title: string; id?: string; tone?: "dark" | "light"; }
+const { title, id, tone = "dark" } = Astro.props;
+---
+<div class:list={["plate", `plate--${tone}`]}>
+  <h2 class="plate__sign" id={id} data-reveal>{title}<span class="plate__bar" aria-hidden="true"></span></h2>
+  <span class="plate__here" aria-hidden="true">Ви тут</span>
+  <a class="plate__back" href="#routes"><Icon name="up" size={18} /><span>до покажчика</span></a>
+</div>
